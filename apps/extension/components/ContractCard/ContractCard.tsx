@@ -7,6 +7,7 @@ export interface ContractCardProps {
   id: string;
   network: Network;
   snapshot: Snapshot | null;
+  unavailable?: boolean;
 }
 
 const SHOWN_REPOS = 3;
@@ -20,11 +21,18 @@ function count(value: number): string {
   return value.toLocaleString("en-US");
 }
 
-export function ContractCard({ id, network, snapshot }: ContractCardProps) {
+export function ContractCard({
+  id,
+  network,
+  snapshot,
+  unavailable = false,
+}: ContractCardProps) {
   if (!snapshot) {
     return (
       <div className={styles.quiet}>
-        X-Ray: no public repository in the registry references this contract.
+        {unavailable
+          ? "X-Ray: could not load the registry, check your connection."
+          : "X-Ray: no public repository in the registry references this contract."}
       </div>
     );
   }

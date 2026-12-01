@@ -16,8 +16,9 @@ async function decorate({ id, network, anchor }: FoundContract): Promise<void> {
   icons.get(anchor)?.remove();
   icons.delete(anchor);
   anchor.setAttribute(MARK, id);
-  const snapshot = await lookup(id);
-  if (!snapshot || snapshot.entry.repos === 0) return;
+  const found = await lookup(id);
+  if (found.status !== "found" || found.snapshot.entry.repos === 0) return;
+  const { snapshot } = found;
   if (!anchor.isConnected || anchor.getAttribute(MARK) !== id) return;
   const ui: MountedUi = mountShadowUi({
     name: "icon",
@@ -58,7 +59,7 @@ async function syncCard(): Promise<void> {
   card?.ui.remove();
   card = null;
   cardPending = link.id;
-  const snapshot = await lookup(link.id);
+  const result = await lookup(link.id);
   cardPending = null;
   if (
     parseContractHref(location.pathname)?.id !== link.id ||
@@ -73,7 +74,12 @@ async function syncCard(): Promise<void> {
       append: "after",
       block: true,
       children: (
-        <ContractCard id={link.id} network={link.network} snapshot={snapshot} />
+        <ContractCard
+          id={link.id}
+          network={link.network}
+          snapshot={result.status === "found" ? result.snapshot : null}
+          unavailable={result.status === "unavailable"}
+        />
       ),
     }),
   };

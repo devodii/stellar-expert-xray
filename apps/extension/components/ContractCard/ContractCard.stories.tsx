@@ -66,3 +66,7 @@ export const OneRepo: Story = {
 };
 
 export const NoReferences: Story = { args: { snapshot: null } };
+
+export const RegistryUnavailable: Story = {
+  args: { snapshot: null, unavailable: true },
+};

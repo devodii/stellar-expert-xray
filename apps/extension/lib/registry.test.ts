@@ -25,28 +25,30 @@ describe("lookup", () => {
     const fetcher = vi.fn(async () => Response.json(SHARD));
     vi.stubGlobal("fetch", fetcher);
     const { lookup } = await import("./registry");
-    expect((await lookup(ID))?.entry.repos).toBe(2);
+    const found = await lookup(ID);
+    expect(found.status === "found" && found.snapshot.entry.repos).toBe(2);
     await lookup(ID);
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher).toHaveBeenCalledWith(expect.stringMatching(/\/DL\.json$/));
   });
 
-  it("returns nothing when the shard is missing, broken or lacks the contract", async () => {
-    const { lookup } = await import("./registry");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response("", { status: 404 })),
-    );
-    expect(await lookup(ID)).toBeNull();
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Response.json({ nope: true })),
-    );
-    expect(await lookup(ID)).toBeNull();
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Response.json({ ...SHARD, contracts: {} })),
-    );
-    expect(await lookup(ID)).toBeNull();
+  it("tells a missing shard or contract apart from a registry that cannot be reached", async () => {
+    const cases: [() => Promise<Response>, string][] = [
+      [async () => new Response("", { status: 404 }), "none"],
+      [async () => Response.json({ ...SHARD, contracts: {} }), "none"],
+      [async () => Response.json({ nope: true }), "unavailable"],
+      [
+        async () => {
+          throw new TypeError("offline");
+        },
+        "unavailable",
+      ],
+    ];
+    for (const [respond, status] of cases) {
+      vi.resetModules();
+      vi.stubGlobal("fetch", vi.fn(respond));
+      const { lookup } = await import("./registry");
+      expect(await lookup(ID)).toEqual({ status });
+    }
   });
 });
