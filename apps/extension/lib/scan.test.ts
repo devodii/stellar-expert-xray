@@ -23,8 +23,17 @@ describe("findContracts", () => {
     expect(found[0]).toMatchObject({ id: ID, network: "mainnet" });
   });
 
-  it("skips links that are already marked", () => {
-    page(`<a ${MARK} href="/explorer/testnet/contract/${ID}">x</a>`);
+  it("skips a link already marked for the same contract but not a reused link now pointing elsewhere", () => {
+    page(`<a ${MARK}="${ID}" href="/explorer/testnet/contract/${ID}">x</a>`);
+    expect(findContracts()).toHaveLength(0);
+    page(
+      `<a ${MARK}="CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" href="/explorer/testnet/contract/${ID}">x</a>`,
+    );
+    expect(findContracts()).toHaveLength(1);
+  });
+
+  it("ignores sub pages of a contract such as its storage link", () => {
+    page(`<a href="/explorer/public/contract/${ID}/storage">7,248 entries</a>`);
     expect(findContracts()).toHaveLength(0);
   });
 });
