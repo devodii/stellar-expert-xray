@@ -1,0 +1,113 @@
+.call {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0.5em 0 0.2em;
+  padding: 0.55em 0.9em;
+  font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  font-size: 0.95em;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text, #333);
+  background: var(--color-alt-bg, #f2fcff);
+  border: 1px solid var(--color-alt-border, #e8e8e8);
+  border-left: 3px solid var(--color-primary, #0691b7);
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+
+  sub {
+    margin-left: 0.15em;
+    font-size: 0.7em;
+    opacity: 0.65;
+  }
+}
+
+.head {
+  display: flex;
+  gap: 0.8em;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.raw {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  padding: 0 0.6em;
+  font: inherit;
+  font-size: 0.75em;
+  line-height: 1.6;
+  color: var(--color-dimmed, #999);
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--color-alt-border, #e8e8e8);
+  border-radius: 999px;
+
+  &:hover {
+    color: var(--color-primary, #0691b7);
+    border-color: var(--color-primary, #0691b7);
+  }
+}
+
+.block {
+  margin-left: 1.3em;
+  padding-left: 0.7em;
+  border-left: 1px dashed var(--color-alt-border, #e8e8e8);
+}
+
+.item {
+  display: block;
+}
+
+.key {
+  color: var(--color-dimmed, #999);
+}
+
+.more {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  padding: 0 0.7em;
+  margin: 0.15em 0;
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--color-primary, #0691b7);
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--color-primary, #0691b7);
+  border-radius: 999px;
+
+  &:hover {
+    color: #fff;
+    background: var(--color-primary, #0691b7);
+  }
+}
+
+.collapsed .extra {
+  display: none;
+}
+
+.result {
+  margin-top: 0.3em;
+  padding-top: 0.3em;
+  border-top: 1px dashed var(--color-alt-border, #e8e8e8);
+}
+
+.call[hidden],
+.raw[hidden] {
+  display: none;
+}
+
+.raw::before,
+.raw::after,
+.more::before,
+.more::after {
+  content: none;
+  display: none;
+}

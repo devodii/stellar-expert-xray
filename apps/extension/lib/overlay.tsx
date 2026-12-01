@@ -2,6 +2,7 @@ import { parseContractHref } from "shared";
 import { ContractCard } from "../components/ContractCard/ContractCard";
 import { PopoverHost } from "../components/PopoverHost/PopoverHost";
 import { XrayIcon } from "../components/XrayIcon/XrayIcon";
+import { formatCalls } from "./format/format";
 import { closePopover, openPopover } from "./popover-store";
 import { lookup } from "./registry";
 import { type FoundContract, findContracts, MARK, watchPage } from "./scan";
@@ -87,8 +88,11 @@ export function startOverlay(): () => void {
   });
   const stop = watchPage(() => {
     void syncCard();
+    formatCalls();
     const own = parseContractHref(location.pathname)?.id;
     for (const found of findContracts()) {
+      if (found.anchor.closest("[data-xray-fmt]:not([data-xray-raw])"))
+        continue;
       if (found.id === own) found.anchor.setAttribute(MARK, found.id);
       else void decorate(found);
     }
