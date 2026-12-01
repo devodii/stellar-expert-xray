@@ -4,13 +4,13 @@ Facts from public repositories, placed right next to every contract on [stellar.
 
 A Chrome extension that reads the page you already have open and adds context the explorer cannot know, because it lives off chain, in public code.
 
-![A card at the top of a contract page showing 321 public repositories reference it](docs/images/contract-card.png)
+![The chip beside a contract's title, with its popover open](docs/images/contract-title.png)
 
 ## What it adds
 
 - **A chip beside every contract** that public repositories reference, with the number of repos. It appears wherever a contract appears, in history, events, transactions and call arguments.
 - **A hover popover** on each chip: how the contract is referenced (docs, frontend, Rust, config), the top repositories with stars and last push, and a link to decompile it in [Inferara Dev Tools](https://stellarsecurityportal.com/dev-tools).
-- **A card at the top of each contract page** with the same facts, visible without hovering.
+- **The same chip in the title of each contract page**, so the contract you are looking at gets the same facts.
 - **Readable function calls.** The explorer prints a call as one long line. X-Ray adds an indented tree beside it, one argument per line, with long arrays folded to their first three items. A `raw` switch shows the original.
 
 ![The popover opened on a chip](docs/images/hover-popover.png)
@@ -19,7 +19,7 @@ A Chrome extension that reads the page you already have open and adds context th
 
 It follows the explorer's light and dark themes.
 
-![The card in the light theme](docs/images/light-theme.png)
+![The chip in the light theme](docs/images/light-theme.png)
 
 ## What it will never do
 

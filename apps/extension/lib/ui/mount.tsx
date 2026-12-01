@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import cardCss from "../../components/ContractCard/ContractCard.module.scss?inline";
 import popoverCss from "../../components/ContractPopover/ContractPopover.module.scss?inline";
 import iconCss from "../../components/XrayIcon/XrayIcon.module.scss?inline";
 
@@ -26,7 +25,7 @@ let sheet: CSSStyleSheet | undefined;
 function styles(): CSSStyleSheet {
   if (!sheet) {
     sheet = new CSSStyleSheet();
-    sheet.replaceSync(`${iconCss}${popoverCss}${cardCss}`);
+    sheet.replaceSync(`${iconCss}${popoverCss}`);
   }
   return sheet;
 }

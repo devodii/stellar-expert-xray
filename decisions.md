@@ -8,7 +8,7 @@ A running log of what was decided while building X-Ray, and why. Newest at the b
 - **No probe results or vulnerability flags on a public page.** That would disclose findings, including contracts nobody has been told about yet, and the probes only reach about a third of a contract. Audit links will only appear when a contract can be matched to a report with proof.
 - **A repo list is a claim, not proof.** Anyone can write a README that names any contract ID, so repos are shown as references sorted by stars (forks last), and the popover says "References from public code, not proof of who built it."
 - **The network comes from the explorer URL**, never from our data. The registry's per reference network label is noisy: the most referenced contract appears under four labels.
-- **No empty cards.** A contract with no references gets no chip. The contract page shows one quiet line so people can tell the extension is running.
+- **Nothing is added that the page does not already have a place for.** A contract with no references gets no chip and no message. There is no separate card: it was removed because it sat on the page like an add-on, and the same facts now live in the chip beside the contract's name.
 - **The Stellar Expert API is not used.** The extension only reads the page it is on and the static registry. This follows the state-of-soroban rule.
 
 ## Data
@@ -25,12 +25,11 @@ A running log of what was decided while building X-Ray, and why. Newest at the b
 - **Only links that end at the contract** are decorated. A link such as `/contract/<id>/storage` ("7,248 entries") is a sub page and gets no chip.
 - **A marker stores the contract ID** (`data-xray="<id>"`), not just "done". The explorer reuses DOM nodes when content changes, so a node can start pointing at a different contract. The ID comparison catches that.
 - **The page is a single page app**, so one `MutationObserver` batched with `requestAnimationFrame` re-scans on every change. No route patching.
-- **The contract page's own ID gets no chip.** The card already says it.
-- **The card goes right after the page's first `h2`**, which is the "Contract C..." title on every contract page.
+- **The contract page's own title gets a chip too**, appended inside the first `h2` ("Contract C..."), because the title is plain text, not a link. The hover popover is the same one used everywhere.
 
 ## UI
 
-- **Shadow DOM for chips, popover and card.** Page CSS cannot break them. The explorer exposes its theme as CSS variables (`--color-bg`, `--color-text`, `--color-primary`, `data-theme="day|night"`) and custom properties pass through a shadow root, so everything follows their light and dark themes with no copied colours. The variables carry fallbacks.
+- **Shadow DOM for chips and popover.** Page CSS cannot break them. The explorer exposes its theme as CSS variables (`--color-bg`, `--color-text`, `--color-primary`, `data-theme="day|night"`) and custom properties pass through a shadow root, so everything follows their light and dark themes with no copied colours. The variables carry fallbacks.
 - **Chips are solid and high contrast** (the explorer's primary colour with white text, one short pulse on arrival, none for reduced motion). The goal is that people notice them at once without us adding anything loud.
 - **One shared popover for every chip.** A page with 130 contracts does not mount 130 popovers.
 - **The popover uses the native `popover="manual"` API.** It sits in the top layer, so no table cell or overflow can clip it, and it needs no z-index fight. This is also what better-scf does.
