@@ -1,0 +1,8 @@
+node_modules/
+/apps/extension/output/
+/apps/extension/.wxt/
+/apps/extension/storybook-static/
+.env
+.env.*
+!.env.example
+.DS_Store
