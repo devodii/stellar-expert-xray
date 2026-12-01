@@ -48,6 +48,13 @@ A running log of what was decided while building X-Ray, and why. Newest at the b
 - **Values are never changed.** Digits stay as they were, types stay as small subscripts.
 - **Our buttons reset the explorer's global button style**, including its `button::before` pseudo element. That skewed cyan pseudo element is not removed by `all: unset` on the button, and it drew giant shapes across the rows. Found by elimination on the live site.
 
+## Polish decisions
+
+- **The popover flips above its chip** when it would not fit below and there is room above. It measures itself after rendering, so the decision uses its real height.
+- **The extension icon is an SVG source plus rendered PNGs** (16, 32, 48, 96, 128) in `public/icon`. WXT adds them to the manifest by name.
+- **Storybook is part of CI**, with a story for each component and a theme switch, using the explorer's own day and night variables so a story looks like the page. The call tree is built from the explorer's own DOM, so it is covered by the unit tests and the live checks rather than a story.
+- **Releases are made by tag.** `v*.*.*` builds, lints, tests, zips, attests the zip and publishes it, so there is something to install that cannot be swapped silently.
+
 ## Repo and tooling
 
 - **Same conventions as better-scf**: pnpm workspace (`apps/*`, `packages/*`), WXT with React and SCSS modules, Biome plus Prettier, changesets, zero tracking, a privacy page, an unpacked GitHub release.
