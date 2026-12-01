@@ -9,11 +9,14 @@ export interface ContractPopoverProps {
   entry: ContractEntry;
   generatedAt: string;
   x: number;
-  y: number;
+  top: number;
+  bottom: number;
   isOpen?: boolean;
   onEnter?: () => void;
   onLeave?: () => void;
 }
+
+const GAP_PX = 6;
 
 const DEV_TOOLS_NETWORK: Partial<Record<Network, string>> = {
   mainnet: "mainnet",
@@ -30,7 +33,8 @@ export function ContractPopover({
   entry,
   generatedAt,
   x,
-  y,
+  top,
+  bottom,
   isOpen = true,
   onEnter,
   onLeave,
@@ -40,10 +44,15 @@ export function ContractPopover({
   useLayoutEffect(() => {
     const element = panel.current;
     if (!element) return;
-    element.style.setProperty("--x", `${x}px`);
-    element.style.setProperty("--y", `${y}px`);
     element.togglePopover(isOpen);
-  }, [x, y, isOpen]);
+    const room = window.innerHeight - bottom - GAP_PX;
+    const above = element.offsetHeight > room && top - GAP_PX > room;
+    element.style.setProperty("--x", `${x}px`);
+    element.style.setProperty(
+      "--y",
+      `${above ? Math.max(GAP_PX, top - GAP_PX - element.offsetHeight) : bottom + GAP_PX}px`,
+    );
+  }, [x, top, bottom, isOpen]);
 
   const devTools = DEV_TOOLS_NETWORK[network];
   const kinds = Object.entries(entry.kinds).filter(([, count]) => count > 0);

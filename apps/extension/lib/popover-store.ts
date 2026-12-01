@@ -6,7 +6,8 @@ export interface ActivePopover {
   network: Network;
   snapshot: Snapshot;
   x: number;
-  y: number;
+  top: number;
+  bottom: number;
 }
 
 const CLOSE_DELAY_MS = 180;

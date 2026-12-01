@@ -17,7 +17,8 @@ export function PopoverHost() {
       entry={active.snapshot.entry}
       generatedAt={active.snapshot.generatedAt}
       x={active.x}
-      y={active.y}
+      top={active.top}
+      bottom={active.bottom}
       onEnter={keepPopover}
       onLeave={closePopover}
     />

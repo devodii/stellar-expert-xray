@@ -8,8 +8,6 @@ import { lookup } from "./registry";
 import { type FoundContract, findContracts, MARK, watchPage } from "./scan";
 import { type MountedUi, mountShadowUi } from "./ui/mount";
 
-const POPOVER_GAP_PX = 6;
-
 const icons = new WeakMap<Element, MountedUi>();
 let card: { id: string; ui: MountedUi } | null = null;
 let cardPending: string | null = null;
@@ -35,7 +33,8 @@ async function decorate({ id, network, anchor }: FoundContract): Promise<void> {
             network,
             snapshot,
             x: rect.left,
-            y: rect.bottom + POPOVER_GAP_PX,
+            top: rect.top,
+            bottom: rect.bottom,
           });
         }}
         onClose={closePopover}
