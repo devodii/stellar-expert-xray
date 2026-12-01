@@ -18,7 +18,9 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "build:prod": "pnpm --filter extension build:prod",
-    "zip": "pnpm --filter extension zip"
+    "zip": "pnpm --filter extension zip",
+    "storybook": "pnpm --filter extension storybook",
+    "build-storybook": "pnpm --filter extension build-storybook"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
