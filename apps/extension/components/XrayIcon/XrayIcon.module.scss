@@ -1,0 +1,51 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  margin-left: 0.4em;
+  padding: 0.05em 0.45em 0.05em 0.35em;
+  font: inherit;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+  vertical-align: middle;
+  color: #fff;
+  background: var(--color-primary, #0691b7);
+  border: 1px solid var(--color-highlight, #08b5e5);
+  border-radius: 999px;
+  cursor: pointer;
+  animation: arrive 1.6s ease-out 2;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-highlight, #08b5e5);
+    outline: none;
+  }
+}
+
+.glyph {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+@keyframes arrive {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-highlight, #08b5e5);
+  }
+
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    animation: none;
+  }
+}
