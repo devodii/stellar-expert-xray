@@ -47,6 +47,8 @@ A running log of what was decided while building X-Ray, and why. Newest at the b
 - **Values are never changed.** Digits stay as they were, types stay as small subscripts.
 - **Our buttons reset the explorer's global button style**, including its `button::before` pseudo element. That skewed cyan pseudo element is not removed by `all: unset` on the button, and it drew giant shapes across the rows. Found by elimination on the live site.
 
+- **No kind tags in the popover** (docs, frontend, rust). People can open a repo and see what it is. The popover lists the top five repos and a "See all N repos on GitHub" link that opens GitHub code search for the contract ID, so people can see how it is used. Code search needs a GitHub sign in.
+
 ## Polish decisions
 
 - **The popover flips above its chip** when it would not fit below and there is room above. It measures itself after rendering, so the decision uses its real height.

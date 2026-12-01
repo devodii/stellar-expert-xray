@@ -3,6 +3,7 @@
   inset: auto;
   left: max(8px, min(var(--x, 0px), calc(100vw - 360px)));
   top: var(--y, 0px);
+  box-sizing: border-box;
   width: 344px;
   max-width: calc(100vw - 16px);
   margin: 0;
@@ -31,24 +32,6 @@
   margin: 2px 0 0;
   font-size: 12px;
   color: var(--color-dimmed, #999);
-}
-
-.kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.kind {
-  padding: 1px 8px;
-  font-size: 12px;
-  color: var(--color-text, #333);
-  background: var(--color-alt-bg, #f2fcff);
-  border: 1px solid var(--color-alt-border, #e8e8e8);
-  border-radius: 999px;
 }
 
 .repos {
@@ -92,6 +75,18 @@
 
 .link {
   color: var(--color-primary, #0691b7);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.more {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--color-primary, #08b5e5);
   text-decoration: none;
 
   &:hover {

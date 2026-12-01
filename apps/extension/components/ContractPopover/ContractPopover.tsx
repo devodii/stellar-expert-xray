@@ -55,7 +55,6 @@ export function ContractPopover({
   }, [x, top, bottom, isOpen]);
 
   const devTools = DEV_TOOLS_NETWORK[network];
-  const kinds = Object.entries(entry.kinds).filter(([, count]) => count > 0);
 
   return (
     <div
@@ -70,13 +69,6 @@ export function ContractPopover({
       <p className={styles.note}>
         References from public code, not proof of who built it.
       </p>
-      <ul className={styles.kinds}>
-        {kinds.map(([kind, count]) => (
-          <li key={kind} className={styles.kind}>
-            {kind} {count.toLocaleString("en-US")}
-          </li>
-        ))}
-      </ul>
       <ul className={styles.repos}>
         {entry.top.map((repo) => (
           <li key={repo.repo} className={styles.repo}>
@@ -91,11 +83,19 @@ export function ContractPopover({
             <span className={styles.meta}>
               {repo.stars.toLocaleString("en-US")} stars
               {repo.pushed ? `, last push ${repo.pushed}` : ""}
-              {repo.fork ? ", fork" : ""}, {repo.kinds.join(" and ")}
+              {repo.fork ? ", fork" : ""}
             </span>
           </li>
         ))}
       </ul>
+      <a
+        className={styles.more}
+        href={`https://github.com/search?q=${id}&type=code`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        See all {plural(entry.repos)} on GitHub
+      </a>
       <div className={styles.footer}>
         {devTools ? (
           <a

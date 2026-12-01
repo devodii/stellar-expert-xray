@@ -9,7 +9,7 @@ A Chrome extension that reads the page you already have open and adds context th
 ## What it adds
 
 - **A chip beside every contract** that public repositories reference, with the number of repos. It appears wherever a contract appears, in history, events, transactions and call arguments.
-- **A hover popover** on each chip: how the contract is referenced (docs, frontend, Rust, config), the top repositories with stars and last push, and a link to decompile it in [Inferara Dev Tools](https://stellarsecurityportal.com/dev-tools).
+- **A hover popover** on each chip: the top repositories with stars and last push, a "See all repos on GitHub" link that searches the contract ID in code, and a link to decompile it in [Inferara Dev Tools](https://stellarsecurityportal.com/dev-tools).
 - **The same chip in the title of each contract page**, so the contract you are looking at gets the same facts.
 - **Readable function calls.** The explorer prints a call as one long line. X-Ray adds an indented tree beside it, one argument per line, with long arrays folded to their first three items. A `raw` switch shows the original.
 
